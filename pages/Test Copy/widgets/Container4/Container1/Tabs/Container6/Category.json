@@ -53,6 +53,8 @@
   "onOptionChange": "{{TestConfig.countAvailableQuestions();}}",
   "optionLabel": "label",
   "optionValue": "value",
+  "originalBottomRow": 17,
+  "originalTopRow": 10,
   "parentColumnSpace": 30.47661590576172,
   "parentId": "nkxzm81v5g",
   "parentRowSpace": 10,

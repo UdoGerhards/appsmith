@@ -52,6 +52,8 @@ export default {
 
 		await storeValue("timePerQuestion", 1.6, false);
 
+		await storeValue("target", "Excecution", false);
+
 		const selectedDomainsWithValue = appsmith.store.myDomains;
 		await this.countAvailableQuestions(selectedDomainsWithValue);
 	},
@@ -882,12 +884,15 @@ const weights = this.getCategorySet();
 		const uniqueErrorGroups = [...new Set(allErrorGroups)];
 		console.log("Enthaltene Fehlergruppen: ", uniqueErrorGroups);
 
+		/*
 		const uniqueIds = new Set(testQuestions.map((q) => String(q._id)));
 		if (uniqueIds.size == testQuestions.length) {
 			await showAlert("Unique " + uniqueIds.size, "info");
 		} else {
 			await showAlert("Not unique " + uniqueIds.size, "info");
 		}
+			*/
+		Helper.testUnique();
 
 		// Prepare test data
 		await storeValue("title", title, false);
@@ -906,7 +911,6 @@ const weights = this.getCategorySet();
 
 		console.log("Nauture: ", appsmith.store.nature);
 await this.navigateToTargetPage();
-await navigateTo("Execution", {}, "SAME_WINDOW");
 	},
 
 	// 2. Wird aufgerufen, wenn der Nutzer auf "OK" klickt
@@ -942,7 +946,6 @@ await navigateTo("Execution", {}, "SAME_WINDOW");
 		Helper.testUnique();
 
 await this.navigateToTargetPage();
-await navigateTo("Execution", {}, "SAME_WINDOW");
 	},
 
 	// 3. Wird aufgerufen, wenn der Nutzer auf "Cancel" klickt
@@ -954,7 +957,6 @@ await navigateTo("Execution", {}, "SAME_WINDOW");
 		await this.generateNewReport();
 		Helper.testUnique();
 await this.navigateToTargetPage();
-await navigateTo("Execution", {}, "SAME_WINDOW");
 	},
 
 	loadDomainQuestions: async (domains, excludeIds = []) => {

@@ -101,22 +101,16 @@
       "widgetName": "Canvas8"
     }
   ],
-  "defaultTab": "Tab 1",
+  "defaultTab": "Regulärer Test",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
-    },
-    {
-      "key": "tabsObj.tab1.isVisible"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
   "dynamicPropertyPathList": [
     {
       "key": "onTabSelected"
-    },
-    {
-      "key": "tabsObj.tab1.isVisible"
     }
   ],
   "dynamicTriggerPathList": [
@@ -154,7 +148,7 @@
       "id": "tab1",
       "index": 0,
       "isDuplicateLabel": false,
-      "isVisible": "{{ ExamStyle.selectedOptionValue == 3 }}",
+      "isVisible": true,
       "label": "Regulärer Test",
       "positioning": "vertical",
       "widgetId": "u74hp688qg"

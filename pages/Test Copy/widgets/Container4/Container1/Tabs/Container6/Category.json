@@ -1,0 +1,70 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 17,
+  "boxShadow": "none",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \n  (GetDistinctQuestionCategory.data || []).map(item => item.id)\n))(Category.options, Category.serverSideFiltering) }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "defaultOptionValue"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "isDisabled": false,
+  "isFilterable": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "884kb9amvb",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelText": "Kategorie:",
+  "labelTextSize": "0.875rem",
+  "labelWidth": "3",
+  "leftColumn": 3,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 13,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 21,
+  "mobileTopRow": 6,
+  "needsErrorInfo": false,
+  "onOptionChange": "{{TestConfig.countAvailableQuestions();}}",
+  "optionLabel": "label",
+  "optionValue": "value",
+  "parentColumnSpace": 30.47661590576172,
+  "parentId": "nkxzm81v5g",
+  "parentRowSpace": 10,
+  "placeholderText": "Kategory auswählen",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 21,
+  "serverSideFiltering": false,
+  "sourceData": "{{  (GetDistinctQuestionCategory.data || []).map(item => ({\n    label: item.val,\n    value: item.id\n  }))\n}}",
+  "topRow": 10,
+  "type": "MULTI_SELECT_WIDGET_V2",
+  "version": 1,
+  "widgetId": "lc58jdb1jb",
+  "widgetName": "Category"
+}

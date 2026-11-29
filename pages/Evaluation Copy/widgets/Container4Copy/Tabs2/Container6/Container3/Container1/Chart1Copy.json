@@ -14,7 +14,7 @@
   "chartName": "Testergebnis",
   "chartType": "CUSTOM_ECHART",
   "customEChartConfig": "{{ ((chartType) => ( EvaluationSource.getDomain2()))(Chart1Copy.chartType) }}",
-  "customFusionChartConfig": "{{ EvaluationSource.prepareTestChart() }}",
+  "customFusionChartConfig": "{{ EvaluationSource.prepareResultChart() }}",
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"

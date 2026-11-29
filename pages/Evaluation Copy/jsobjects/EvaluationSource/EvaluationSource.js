@@ -39,6 +39,10 @@ export default {
 		report.finished = new Date();
 		
 		await storeValue('report', report, false);
+
+		this.filterQuestions();
+
+		Previous.setDisabled(true);
 		//console.log(report);
 	},
 
@@ -69,181 +73,10 @@ export default {
 		}
 	},
 
-	getTableData: () => {
-		const questions = appsmith.store.report.questions || [];
-		
-		const sortedQuestions = [...questions].sort((a, b) => {
-			const domainA = (a.domain || "").toLowerCase();
-			const domainB = (b.domain || "").toLowerCase();
-			if (domainA < domainB) return -1;
-			if (domainA > domainB) return 1;
-			return 0;
-		});
-
-		// 4. Daten für die Tabelle mappen
-		return sortedQuestions.map(q => {
-
-			const answers = q.answers;
-			const correctAnswer = answers.filter(item => item.type.trim() === q.correct.trim())[0];
-
-			let userAnswer = null;
-			let isCorrect = false;
-			if (q.userAnswer !== undefined) {
-				userAnswer = answers.filter(item => item.type.trim() === q.userAnswer.trim())[0].text;
-				isCorrect = q.correct.trim() == q.userAnswer.trim();
-			}
-
-			return {
-				"Domain": q.domain || "Allgemein",
-				"Frage": q.question,
-				"Richtige Antwort": correctAnswer.text,
-				"User Antwort": userAnswer,
-				"isCorrect": isCorrect ? "✅" : "❌",
-				"id": q._id
-			};
-		});
-	},
-	
-	getAnswerSet: async() => {
-		const set = AnswerSet.selectedOptionValue
-		//showAlert("Choosen set: "+set, "info");
-		await EvaluationSource.getWrongAnswers();
-	},
-
-	getWrongAnswers: () => {
-		const questions = appsmith.store.report.questions || [];
-
-		// 2. Fragen nach Domain sortieren
-		const sortedQuestions = [...questions].sort((a, b) => {
-			const domainA = (a.domain || "").toLowerCase();
-			const domainB = (b.domain || "").toLowerCase();
-			if (domainA < domainB) return -1;
-			if (domainA > domainB) return 1;
-			return 0;
-		});
-		
-		let filteredQuestions = sortedQuestions;
-		const answerSet = AnswerSet.selectedOptionValue;
-		if (answerSet === "wrong") {
-			// Get all wrong answered, default
-				filteredQuestions = sortedQuestions.filter(q => {
-					const isIncorrect = (q.userAnswer === undefined) || (q.correct.trim() !== q.userAnswer.trim());
-					return isIncorrect;
-			});
-		} else if (answerSet === "correct") {
-			  // Get all correct answered
-				filteredQuestions = sortedQuestions.filter(q => {
-					const isCorrect = (q.userAnswer === undefined) || (q.correct.trim() === q.userAnswer.trim());
-					return isCorrect;
-			});
-		} else  {
-			// All answers from the report
-			filteredQuestions = sortedQuestions;
-		}
-
-		// if selected get bookmarked only
-		const onlybookmarked = bookmarksonly.isSwitchedOn;
-		if (onlybookmarked) {
-			filteredQuestions = filteredQuestions.filter(q => {
-				return q.hasBookmark;
-			});
-		} 
-
-
-		// --- FILTER FÜR DAS INPUT-FELD & SELECT ---
-		const searchForm = (search.text || "").toLowerCase().trim();
-		const domainSelect = (Select1.selectedOptionValue || "").toLowerCase().trim();
-
-		filteredQuestions = filteredQuestions.filter(q => {
-			const questionText = (q.question || "").toLowerCase();
-			const domainText = (q.domain || "").toLowerCase();
-
-			// Prüfen, ob Suchtext passt (oder leer ist)
-			const matchesSearch = searchForm === "" || questionText.includes(searchForm);
-
-			// Prüfen, ob Domain passt (oder leer/alle ist)
-			const matchesDomain = domainSelect === "" || domainText === domainSelect;
-
-			return matchesSearch && matchesDomain;
-		});
-
-		// 3. Daten für das List-Widget mappen und die ECHTEN DB-Werte anhängen
-		const questionsToShow = filteredQuestions.map(q => {
-
-			const answers = q.answers;
-			let correctAnswer = "";
-			const correctAnswerObject = answers.filter(item => item.type.trim() === q.correct.trim());
-			if(Array.isArray(correctAnswerObject) && correctAnswerObject.length >0 ) {
-				correctAnswer = correctAnswerObject[0].text;
-			}
-
-			let userAnswer = "";
-			if (q.userAnswer !== undefined) {
-				const userAnswerObject = answers.filter(item => item.type.trim() === q.userAnswer.trim());
-				if (Array.isArray(userAnswerObject) && userAnswerObject.length > 0) {
-					userAnswer = userAnswerObject[0].text;
-				}
-			}
-
-			return {
-				"Domain": q.domain || "Allgemein",
-				"Frage": q.question,
-				"Richtige Antwort": correctAnswer,
-				"User Antwort": userAnswer,
-				"id": q._id,
-				"isCorrect": q.isCorrect,
-				"hasBookmark": q.hasBookmark
-			};
-		})
-
-		console.log("Questions to show:", questionsToShow);
-
-		return questionsToShow;
-	},
-	
-	toggleBookmark: async (currentQuestion, chckBx) => {
-			const isChecked = chckBx.isChecked;
-
-			// ID sicher ermitteln (unterstützt _id als ObjectId/String sowie .id)
-			const qId = currentQuestion._id ? currentQuestion._id.toString() : currentQuestion.id;
-
-			// 1. Datenbank-Operationen ausführen
-			if (isChecked && !currentQuestion.hasBookmark) {
-				const result = await InsertBookmark.run({ qId: qId });
-				//showAlert("Saving bookmark!"+qId, "info");
-				console.log("Result from setting bookmark ", result);
-			} else if (!isChecked && currentQuestion.hasBookmark) {
-				const result = await DeleteBookmark.run({ qId: qId });
-				//showAlert("Deleting bookmark: "+qId, "info");
-				console.log("Result from setting bookmark ", result);
-			} else {
-				return;
-			}
-
-			const report = appsmith.store.report || {};
-			const questionsList = report.questions || [];
-			const updatedQuestions = questionsList.map(q => {
-				const currentQId = q._id ? q._id.toString() : q.id;
-				if (currentQId === qId) {
-					return {
-						...q,
-						hasBookmark: isChecked // Setzt den neuen Bookmark-Status
-					};
-				}
-				return q;
-			});
-
-			const updatedReport = {
-				...report,
-				questions: updatedQuestions // Falls es bei dir anders heißt (z.B. currentQuestions), hier anpassen
-			};
-			await storeValue("report", updatedReport, false);
-		},
-
-	/*
-   * Helper function: Create PIEChart
-   */
-	prepareTestChart: () => {
+   /*
+	* Prepares the test result chart of the test
+	*/
+	prepareResultChart: () => {
 		const report = appsmith.store.report;
 
 		// Sicherheitscheck für den Store (Liefert leeres Objekt, falls noch nicht geladen)
@@ -293,6 +126,9 @@ export default {
 		};
 	},
 
+  /*
+   * Helper function: Create PIEChart
+   */
 	getDomain1: () => {
 		const dom = 'Domain 1 - Information Security Governance';
 		return this.prepareDomainTestChart(dom);
@@ -412,6 +248,270 @@ export default {
 			]
 		};
 	},
+
+	getQuestionsTable: () => {
+		const questions = appsmith.store.report.questions || [];
+		
+		const sortedQuestions = [...questions].sort((a, b) => {
+			const domainA = (a.domain || "").toLowerCase();
+			const domainB = (b.domain || "").toLowerCase();
+			if (domainA < domainB) return -1;
+			if (domainA > domainB) return 1;
+			return 0;
+		});
+
+		// 4. Daten für die Tabelle mappen
+		return sortedQuestions.map(q => {
+
+			const answers = q.answers;
+			const correctAnswer = answers.filter(item => item.type.trim() === q.correct.trim())[0];
+
+			let userAnswer = null;
+			let isCorrect = false;
+			if (q.userAnswer !== undefined) {
+				userAnswer = answers.filter(item => item.type.trim() === q.userAnswer.trim())[0].text;
+				isCorrect = q.correct.trim() == q.userAnswer.trim();
+			}
+
+			return {
+				"Domain": q.domain || "Allgemein",
+				"Frage": q.question,
+				"Richtige Antwort": correctAnswer.text,
+				"User Antwort": userAnswer,
+				"isCorrect": isCorrect ? "✅" : "❌",
+				"id": q._id
+			};
+		});
+	},
+	
+   /*
+	* Sucheinstellungen
+    */
+	getAnswerSet: async() => {
+		const set = AnswerSet.selectedOptionValue
+		//showAlert("Choosen set: "+set, "info");
+		await EvaluationSource.getWrongAnswers();
+	},
+
+
+	/*
+	* Filter questions to show
+	*/
+	filterQuestions: async() => {
+		const questions = appsmith.store.report.questions || [];
+
+		// 2. Fragen nach Domain sortieren
+		const sortedQuestions = [...questions].sort((a, b) => {
+			const domainA = (a.domain || "").toLowerCase();
+			const domainB = (b.domain || "").toLowerCase();
+			if (domainA < domainB) return -1;
+			if (domainA > domainB) return 1;
+			return 0;
+		});
+		
+		let filteredQuestions = sortedQuestions;
+		const answerSet = AnswerSet.selectedOptionValue;
+		if (answerSet === "wrong") {
+			// Get all wrong answered, default
+				filteredQuestions = sortedQuestions.filter(q => {
+					const isIncorrect = (q.userAnswer === undefined) || (q.correct.trim() !== q.userAnswer.trim());
+					return isIncorrect;
+			});
+		} else if (answerSet === "correct") {
+			  // Get all correct answered
+				filteredQuestions = sortedQuestions.filter(q => {
+					const isCorrect = (q.userAnswer === undefined) || (q.correct.trim() === q.userAnswer.trim());
+					return isCorrect;
+			});
+		} else  {
+			// All answers from the report
+			filteredQuestions = sortedQuestions;
+		}
+
+		// if selected get bookmarked only
+		const onlybookmarked = bookmarksonly.isSwitchedOn;
+		if (onlybookmarked) {
+			filteredQuestions = filteredQuestions.filter(q => {
+				return q.hasBookmark;
+			});
+		} 
+
+
+		// --- FILTER FÜR DAS INPUT-FELD & SELECT ---
+		const searchForm = (search.text || "").toLowerCase().trim();
+		const domainSelect = (Select1.selectedOptionValue || "").toLowerCase().trim();
+
+		console.log("Questions to show 1:", filteredQuestions);
+
+		filteredQuestions = filteredQuestions.filter(q => {
+			const questionText = (q.question || "").toLowerCase();
+			const domainText = (q.domain || "").toLowerCase();
+
+			// Prüfen, ob Suchtext passt (oder leer ist)
+			const matchesSearch = searchForm === "" || questionText.includes(searchForm);
+
+			// Prüfen, ob Domain passt (oder leer/alle ist)
+			const matchesDomain = domainSelect === "" || domainText === domainSelect;
+
+			return matchesSearch && matchesDomain;
+		});
+
+		console.log("Questions to show 2:", filteredQuestions);
+
+		await storeValue("currentIndex", 0, false);
+		await storeValue("questionsToShow", filteredQuestions, false);
+		
+		if (filteredQuestions.length === 0) {
+			Frage.setVisibility(false);
+		} else {
+			Frage.setVisibility(true);
+			await removeValue("qDomain");
+			await removeValue("qText");
+			await removeValue("qCorrect");
+			await removeValue("qWrong0");
+			await removeValue("qWrong1");
+			await removeValue("qWrong2");
+			await removeValue("qWrongMarker");
+			this.showQuestion(0);	
+		}
+	},
+
+	previous: async() => {
+		let currentIndex = appsmith.store.currentIndex;
+		if (currentIndex > 0) {
+			currentIndex--;
+			await storeValue("currentIndex", currentIndex, false);
+			this.showQuestion(currentIndex);
+			Next.setDisabled(false);
+		}
+
+		if (currentIndex === 0) {
+			Previous.setDisabled(true);
+		}
+
+	},
+
+	next: async () => {
+		const questions = appsmith.store.questionsToShow;
+		let currentIndex = appsmith.store.currentIndex;
+		if (currentIndex < questions.length) {
+			currentIndex++;
+			await storeValue("currentIndex", currentIndex, false);
+			this.showQuestion(currentIndex);
+			Previous.setDisabled(false);
+		}
+
+		if (currentIndex === questions.length) {
+			Next.setDisabled(true);
+		}
+	},
+
+	showQuestion: async(index) => {
+		const questions = appsmith.store.questionsToShow;
+		const questionToShow = questions[index];
+
+		// Domain
+		const qDomain = questionToShow.domain;
+		await storeValue("qDomain", qDomain, false);
+
+		// Question
+		const qText = questionToShow.question;
+		await storeValue("qText", qText, false);
+
+		const answers = questionToShow.answers;
+		console.log("Answers", answers);
+		console.log("Correct Answer type: ", questionToShow.correct);
+
+		// Correct answer
+		let qCorrect = "";
+		const correctAnswerObject = answers.filter(item => item.type.trim() === questionToShow.correct.trim());
+		if(Array.isArray(correctAnswerObject) && correctAnswerObject.length >0 ) {
+			qCorrect = correctAnswerObject[0].type+". "+correctAnswerObject[0].text;
+		}
+		await storeValue("qCorrect", qCorrect, false);
+
+		const userAnswerLetter = questionToShow.userAnswer.trim();
+		const qCorrectLetter = questionToShow.correct.trim();
+
+		// Wrong answers
+		const result = answers.filter(a => a.type !== qCorrectLetter).sort((a, b) => a.type.localeCompare(b.type));
+		await storeValue("qCorrect", qCorrect, false);
+
+		let qWrongMarker = null;
+
+		console.log("Result ", result);
+
+		const qWrong0 =  result[0].type.trim() + ". "+result[0].text;
+		await storeValue("qWrong0", qWrong0, false);
+		if (userAnswerLetter === result[0].type.trim()) {
+			qWrongMarker = 0;
+		}
+
+		const qWrong1 = result[1].type.trim() + ". "+result[1].text;
+		await storeValue("qWrong1", qWrong1, false);
+		if (userAnswerLetter === result[1].type.trim()) {
+			qWrongMarker = 1;
+		}
+
+		const qWrong2 = result[2].type.trim() + ". "+result[2].text;
+		await storeValue("qWrong2", qWrong2, false);
+		if (userAnswerLetter === result[2].type.trim()) {
+			qWrongMarker = 2;
+		}	
+
+		if (qWrongMarker) {
+			//await showAlert("qWrongMarker"+qWrongMarker, "info");
+			await storeValue("qWrongMarker", qWrongMarker, false);
+		} else  {
+			//await showAlert("qWrongMarker removed", "info");
+			await removeValue("qWrongMarker");
+		}
+
+		const geminiExplanation = this.findQuestionExplanation(questionToShow._id);
+		console.log("Gemini explanation ", geminiExplanation);
+
+		await storeValue("geminiExplanation", geminiExplanation);
+	},
+	
+	toggleBookmark: async (currentQuestion, chckBx) => {
+			const isChecked = chckBx.isChecked;
+
+			// ID sicher ermitteln (unterstützt _id als ObjectId/String sowie .id)
+			const qId = currentQuestion._id ? currentQuestion._id.toString() : currentQuestion.id;
+
+			// 1. Datenbank-Operationen ausführen
+			if (isChecked && !currentQuestion.hasBookmark) {
+				const result = await InsertBookmark.run({ qId: qId });
+				//showAlert("Saving bookmark!"+qId, "info");
+				console.log("Result from setting bookmark ", result);
+			} else if (!isChecked && currentQuestion.hasBookmark) {
+				const result = await DeleteBookmark.run({ qId: qId });
+				//showAlert("Deleting bookmark: "+qId, "info");
+				console.log("Result from setting bookmark ", result);
+			} else {
+				return;
+			}
+
+			const report = appsmith.store.report || {};
+			const questionsList = report.questions || [];
+			const updatedQuestions = questionsList.map(q => {
+				const currentQId = q._id ? q._id.toString() : q.id;
+				if (currentQId === qId) {
+					return {
+						...q,
+						hasBookmark: isChecked // Setzt den neuen Bookmark-Status
+					};
+				}
+				return q;
+			});
+
+			const updatedReport = {
+				...report,
+				questions: updatedQuestions // Falls es bei dir anders heißt (z.B. currentQuestions), hier anpassen
+			};
+			await storeValue("report", updatedReport, false);
+		},
+
 
 	processGeminiExplain: async(index) => {
 
@@ -1356,5 +1456,21 @@ Struktur des geforderten JSON-Objekts:
 		}
 		
 		//showAlert("Alle Bookmarks in diesem Report wurden zurückgesetzt!!!", "info");
+	},
+
+	findQuestionExplanation: async(id) => {
+
+		const existingResult = await FindExplanation.run({
+			qId: String(id)
+		});
+
+		console.log(existingResult);
+
+		let geminiExplanation = null;
+		if (existingResult && existingResult.length > 0) {
+			geminiExplanation = existingResult[0].text;
+		}
+
+		return geminiExplanation
 	}
 }

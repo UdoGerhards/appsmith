@@ -3,11 +3,11 @@
   "backgroundColor": "#FFFFFF",
   "borderColor": "#E0DEDE",
   "borderWidth": "1",
-  "bottomRow": 245,
+  "bottomRow": 251,
   "boxShadow": "NONE",
   "children": [
     {
-      "bottomRow": 2440,
+      "bottomRow": 2500,
       "canExtend": false,
       "containerStyle": "none",
       "detachFromLayout": true,
@@ -56,7 +56,7 @@
     "selectionBGCSSVar": "--on-canvas-ui-widget-selection",
     "selectionColorCSSVar": "--on-canvas-ui-widget-focus"
   },
-  "originalBottomRow": 245,
+  "originalBottomRow": 251,
   "originalTopRow": 1,
   "parentColumnSpace": 12.486328125,
   "parentId": "j9r93c7o8m",

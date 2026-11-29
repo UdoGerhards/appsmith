@@ -11,6 +11,11 @@
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicPropertyPathList": [
+    {
+      "key": "onSelectionChange"
+    }
+  ],
   "dynamicTriggerPathList": [
     {
       "key": "onSelectionChange"
@@ -36,7 +41,7 @@
   "mobileRightColumn": 46,
   "mobileTopRow": 7,
   "needsErrorInfo": false,
-  "onSelectionChange": "{{EvaluationSource.getAnswerSet();}}",
+  "onSelectionChange": "{{EvaluationSource.filterQuestions()}}",
   "options": [
     {
       "label": "Alle",
@@ -51,7 +56,7 @@
       "value": "wrong"
     }
   ],
-  "originalBottomRow": 17,
+  "originalBottomRow": 12,
   "originalTopRow": 8,
   "parentColumnSpace": 30.416015625,
   "parentId": "84w52qxbc5",

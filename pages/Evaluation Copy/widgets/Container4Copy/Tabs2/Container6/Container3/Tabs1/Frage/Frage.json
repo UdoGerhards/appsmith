@@ -1,15 +1,15 @@
 {
   "animateLoading": true,
   "backgroundColor": "#FFFFFF",
-  "borderColor": "#E0DEDE",
-  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "borderWidth": "1",
-  "bottomRow": 44,
-  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "borderColor": "#ffffff",
+  "borderRadius": "0px",
+  "borderWidth": "0",
+  "bottomRow": 90,
+  "boxShadow": "none",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 300,
+      "bottomRow": 760,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": false,
       "containerStyle": "none",
@@ -51,15 +51,9 @@
     }
   ],
   "containerStyle": "card",
-  "dynamicBindingPathList": [
-    {
-      "key": "borderRadius"
-    },
-    {
-      "key": "boxShadow"
-    }
-  ],
+  "dynamicBindingPathList": [],
   "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicTriggerPathList": [],
   "flexVerticalAlignment": "stretch",
   "isCanvas": true,
   "isLoading": false,
@@ -74,7 +68,7 @@
   "mobileRightColumn": 50,
   "mobileTopRow": 198,
   "needsErrorInfo": false,
-  "originalBottomRow": 44,
+  "originalBottomRow": 90,
   "originalTopRow": 14,
   "parentColumnSpace": 32.609375,
   "parentId": "4bybib2a60",

@@ -66,7 +66,7 @@
   "onSubmit": "{{TestConfig.setQuestionsCount()}}}",
   "onTextChanged": "",
   "parentColumnSpace": 44,
-  "parentId": "pp4v9nu5np",
+  "parentId": "1vwtneeovy",
   "parentRowSpace": 10,
   "placeholderText": "Minuten",
   "renderMode": "CANVAS",
@@ -77,6 +77,6 @@
   "topRow": 10,
   "type": "INPUT_WIDGET_V2",
   "version": 2,
-  "widgetId": "pnxvoyegwk",
+  "widgetId": "69lxhlrct9",
   "widgetName": "TotalTime"
 }

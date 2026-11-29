@@ -3,11 +3,11 @@
   "backgroundColor": "#FFFFFF",
   "borderColor": "#E0DEDE",
   "borderWidth": "1",
-  "bottomRow": 232,
+  "bottomRow": 238,
   "boxShadow": "NONE",
   "children": [
     {
-      "bottomRow": 2320,
+      "bottomRow": 2380,
       "canExtend": false,
       "containerStyle": "none",
       "detachFromLayout": true,
@@ -56,7 +56,7 @@
     "selectionBGCSSVar": "--on-canvas-ui-widget-selection",
     "selectionColorCSSVar": "--on-canvas-ui-widget-focus"
   },
-  "originalBottomRow": 232,
+  "originalBottomRow": 238,
   "originalTopRow": 0,
   "parentColumnSpace": 12.486328125,
   "parentId": "lhat58e1uk",

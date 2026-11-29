@@ -161,6 +161,7 @@ getAllTests: () => {
         if (result) {
             console.log(appsmith.store.report);
 		    await navigateTo('Evaluation', {}, 'SAME_WINDOW');
+		   // await navigateTo('Evaluation Copy', {}, 'SAME_WINDOW');
         } else  {
             showAlert("Report konnnt nicht geladen werden!!!", "warning");
         }

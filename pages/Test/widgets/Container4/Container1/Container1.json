@@ -4,12 +4,12 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "0px",
   "borderWidth": "1",
-  "bottomRow": 68,
+  "bottomRow": 73,
   "boxShadow": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 580,
+      "bottomRow": 630,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": false,
       "containerStyle": "none",
@@ -38,7 +38,7 @@
       "mobileTopRow": 0,
       "needsErrorInfo": false,
       "parentColumnSpace": 1,
-      "parentId": "5vcwug28q4",
+      "parentId": "hwfgqg4qry",
       "parentRowSpace": 1,
       "renderMode": "CANVAS",
       "responsiveBehavior": "fill",
@@ -46,7 +46,7 @@
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
-      "widgetId": "pp4v9nu5np",
+      "widgetId": "1vwtneeovy",
       "widgetName": "Canvas1"
     }
   ],
@@ -68,10 +68,10 @@
   "mobileRightColumn": 53,
   "mobileTopRow": 15,
   "needsErrorInfo": false,
-  "originalBottomRow": 69,
+  "originalBottomRow": 73,
   "originalTopRow": 10,
   "parentColumnSpace": 16.37109375,
-  "parentId": "pryl4t8frm",
+  "parentId": "285j3nm6vo",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
@@ -80,6 +80,6 @@
   "topRow": 10,
   "type": "CONTAINER_WIDGET",
   "version": 1,
-  "widgetId": "5vcwug28q4",
+  "widgetId": "hwfgqg4qry",
   "widgetName": "Container1"
 }

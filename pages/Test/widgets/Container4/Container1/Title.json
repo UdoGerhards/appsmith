@@ -52,7 +52,7 @@
   "needsErrorInfo": false,
   "onTextChanged": "",
   "parentColumnSpace": 44,
-  "parentId": "pp4v9nu5np",
+  "parentId": "1vwtneeovy",
   "parentRowSpace": 10,
   "placeholderText": "Titel",
   "renderMode": "CANVAS",
@@ -63,6 +63,6 @@
   "topRow": 2,
   "type": "INPUT_WIDGET_V2",
   "version": 2,
-  "widgetId": "ux1jkp5pwz",
+  "widgetId": "w3zsllsujk",
   "widgetName": "Title"
 }

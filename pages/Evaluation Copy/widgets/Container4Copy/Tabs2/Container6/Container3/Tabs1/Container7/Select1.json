@@ -20,6 +20,9 @@
   "dynamicPropertyPathList": [
     {
       "key": "sourceData"
+    },
+    {
+      "key": "onDropdownClose"
     }
   ],
   "dynamicTriggerPathList": [
@@ -47,7 +50,7 @@
   "mobileRightColumn": 49,
   "mobileTopRow": 1,
   "needsErrorInfo": false,
-  "onDropdownClose": "{{EvaluationSource.getWrongAnswers();}}",
+  "onDropdownClose": "{{EvaluationSource.filterQuestions()}}",
   "optionLabel": "_id",
   "optionValue": "_id",
   "parentColumnSpace": 30.416015625,

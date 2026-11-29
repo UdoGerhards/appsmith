@@ -38,7 +38,7 @@
       "mobileTopRow": 0,
       "needsErrorInfo": false,
       "parentColumnSpace": 1,
-      "parentId": "7zzbhkp4hr",
+      "parentId": "rvzpr5adgz",
       "parentRowSpace": 1,
       "renderMode": "CANVAS",
       "responsiveBehavior": "fill",
@@ -46,7 +46,7 @@
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
-      "widgetId": "z03578bue6",
+      "widgetId": "xhpb7fujme",
       "widgetName": "Canvas11"
     }
   ],
@@ -77,7 +77,7 @@
   "originalBottomRow": 27,
   "originalTopRow": 0,
   "parentColumnSpace": 31.8642578125,
-  "parentId": "r5r1bwx8a1",
+  "parentId": "u74hp688qg",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
@@ -86,6 +86,6 @@
   "topRow": 0,
   "type": "CONTAINER_WIDGET",
   "version": 1,
-  "widgetId": "7zzbhkp4hr",
+  "widgetId": "rvzpr5adgz",
   "widgetName": "Container8"
 }

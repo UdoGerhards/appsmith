@@ -1,12 +1,12 @@
 {
-  "gitSyncId": "6a784e96054143865d8dd557_b6e89ce0-ff71-4b6d-a32f-29b929a62a0a",
+  "gitSyncId": "6af1de5668c767944b6f6dfb_c4947295-64e0-419d-ac7d-6da76568e399",
   "unpublishedPage": {
     "isHidden": false,
     "layouts": [
       {
         "dsl": {
           "backgroundColor": "none",
-          "bottomRow": 700,
+          "bottomRow": 750,
           "canExtend": true,
           "containerStyle": "none",
           "detachFromLayout": true,
@@ -21,7 +21,7 @@
           "snapRows": 124,
           "topRow": 0,
           "type": "CANVAS_WIDGET",
-          "version": 95,
+          "version": 94,
           "widgetId": "0",
           "widgetName": "MainContainer"
         }

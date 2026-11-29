@@ -5,12 +5,12 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "0px",
   "borderWidth": "0\n",
-  "bottomRow": 52,
+  "bottomRow": 57,
   "boxShadow": "none",
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 290,
+      "bottomRow": 340,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -40,7 +40,7 @@
       "mobileTopRow": 0,
       "needsErrorInfo": false,
       "parentColumnSpace": 1,
-      "parentId": "bjotav9yd8",
+      "parentId": "6enjkik9ey",
       "parentRowSpace": 1,
       "renderMode": "CANVAS",
       "responsiveBehavior": "fill",
@@ -51,12 +51,12 @@
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
-      "widgetId": "r5r1bwx8a1",
+      "widgetId": "u74hp688qg",
       "widgetName": "Canvas7"
     },
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 290,
+      "bottomRow": 340,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -86,7 +86,7 @@
       "mobileTopRow": 0,
       "needsErrorInfo": false,
       "parentColumnSpace": 1,
-      "parentId": "bjotav9yd8",
+      "parentId": "6enjkik9ey",
       "parentRowSpace": 1,
       "renderMode": "CANVAS",
       "responsiveBehavior": "fill",
@@ -97,32 +97,20 @@
       "topRow": 0,
       "type": "CANVAS_WIDGET",
       "version": 1,
-      "widgetId": "a6y3ynut5m",
+      "widgetId": "swsd4rpcre",
       "widgetName": "Canvas8"
     }
   ],
-  "defaultTab": "Tab 1",
+  "defaultTab": "Regulärer Test",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
-    },
-    {
-      "key": "tabsObj.tab2.isVisible"
-    },
-    {
-      "key": "tabsObj.tab1.isVisible"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
   "dynamicPropertyPathList": [
     {
       "key": "onTabSelected"
-    },
-    {
-      "key": "tabsObj.tab2.isVisible"
-    },
-    {
-      "key": "tabsObj.tab1.isVisible"
     }
   ],
   "dynamicTriggerPathList": [
@@ -145,10 +133,10 @@
   "mobileTopRow": 19,
   "needsErrorInfo": false,
   "onTabSelected": "{{TestConfig.getSelectedTab()}}",
-  "originalBottomRow": 52,
+  "originalBottomRow": 57,
   "originalTopRow": 19,
   "parentColumnSpace": 32.6875,
-  "parentId": "pp4v9nu5np",
+  "parentId": "1vwtneeovy",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
@@ -160,24 +148,24 @@
       "id": "tab1",
       "index": 0,
       "isDuplicateLabel": false,
-      "isVisible": "{{ ExamStyle.selectedOptionValue == 3 }}",
+      "isVisible": true,
       "label": "Regulärer Test",
       "positioning": "vertical",
-      "widgetId": "r5r1bwx8a1"
+      "widgetId": "u74hp688qg"
     },
     "tab2": {
       "id": "tab2",
       "index": 1,
       "isDuplicateLabel": false,
-      "isVisible": "{{ ExamStyle.selectedOptionValue == 3 }}",
+      "isVisible": true,
       "label": "Erweitert",
       "positioning": "vertical",
-      "widgetId": "a6y3ynut5m"
+      "widgetId": "swsd4rpcre"
     }
   },
   "topRow": 19,
   "type": "TABS_WIDGET",
   "version": 3,
-  "widgetId": "bjotav9yd8",
+  "widgetId": "6enjkik9ey",
   "widgetName": "Tabs"
 }

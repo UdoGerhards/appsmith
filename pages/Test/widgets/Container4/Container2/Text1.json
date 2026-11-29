@@ -37,7 +37,7 @@
   "originalTopRow": 2,
   "overflow": "NONE",
   "parentColumnSpace": 16.181640625,
-  "parentId": "oaa1mw86t6",
+  "parentId": "bltgl1lbz9",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
@@ -50,6 +50,6 @@
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,
-  "widgetId": "d6ykihn7hi",
+  "widgetId": "sfuqhojrrc",
   "widgetName": "Text1"
 }

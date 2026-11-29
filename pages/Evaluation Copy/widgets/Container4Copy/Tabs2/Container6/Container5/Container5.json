@@ -4,7 +4,7 @@
   "borderColor": "#E0DEDE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": "1",
-  "bottomRow": 242,
+  "bottomRow": 248,
   "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
   "children": [
     {
@@ -74,8 +74,8 @@
   "mobileRightColumn": 24,
   "mobileTopRow": 218,
   "needsErrorInfo": false,
-  "originalBottomRow": 242,
-  "originalTopRow": 232,
+  "originalBottomRow": 248,
+  "originalTopRow": 238,
   "parentColumnSpace": 12.486328125,
   "parentId": "lhat58e1uk",
   "parentRowSpace": 10,
@@ -83,7 +83,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 64,
   "shouldScrollContents": true,
-  "topRow": 232,
+  "topRow": 238,
   "type": "CONTAINER_WIDGET",
   "version": 1,
   "widgetId": "trausq80bp",

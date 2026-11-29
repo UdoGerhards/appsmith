@@ -1,5 +1,5 @@
 {
-  "gitSyncId": "6a784e96054143865d8dd557_be5dba4c-d503-4ca8-acd9-f2a0208a3f39",
+  "gitSyncId": "6af1de5668c767944b6f6dfb_552c34d8-bd05-4e0e-b2e4-97a5f5d996ea",
   "id": "Test_AvailableQuestions",
   "pluginId": "mongo-plugin",
   "pluginType": "DB",
@@ -16,7 +16,7 @@
           }
         },
         "body": {
-          "data": "{\n  \"aggregate\": {{ this.params.collection }},\n  \"pipeline\": {{\n    (() => {\n      const targetDomains = this.params.domains || [];\n      const targetOrigins = this.params.origins || [];  \n\t\t\tconst onlyWrong = this.params.onlyWrong === true || this.params.onlyWrong === \"true\";\n      let matchConditions = {};\n\n      if (Array.isArray(targetDomains) && targetDomains.length > 0) {\n        matchConditions[\"domain\"] = {\n          \"$in\": targetDomains\n        };\n      }\n\n      if (Array.isArray(targetOrigins) && targetOrigins.length > 0) {\n        matchConditions[\"origin\"] = {\n          \"$in\": targetOrigins\n        };\n      }\n\t\t\t\n\t\t\tif (onlyWrong) {\n        matchConditions[\"countWrong\"] = { \"$exists\": true, \"$gt\": 0 };\n      }\n\n      let pipeline = [\n        {\n          \"$match\": matchConditions\n        },\n        { \n          \"$count\": \"totalCount\" \n        }\n      ];\n\n      return pipeline;\n    })()\n  }},\n  \"cursor\": {\n    \"batchSize\": 10\n  }\n}"
+          "data": "\n{\n  \"aggregate\": {{ this.params.collection }},\n  \"pipeline\": {{\n    (() => {\n      const targetDomains = this.params.domains || [];\n      const targetOrigins = this.params.origins || [];\n      const onlyWrong = this.params.onlyWrong === true || this.params.onlyWrong === \"true\";\n      const weights = this.params.weights || [];\n\n      let matchConditions = {};\n\n      if (Array.isArray(targetDomains) && targetDomains.length > 0) {\n        matchConditions[\"domain\"] = {\n          \"$in\": targetDomains\n        };\n      }\n\n      if (Array.isArray(targetOrigins) && targetOrigins.length > 0) {\n        matchConditions[\"origin\"] = {\n          \"$in\": targetOrigins\n        };\n      }\n\n      if (onlyWrong) {\n        matchConditions[\"countWrong\"] = {\n          \"$exists\": true,\n          \"$gt\": 0\n        };\n      }\n\n      if (Array.isArray(weights) && weights.length > 0) {\n        matchConditions[\"weight\"] = {\n          \"$in\": weights\n        };\n      }\n\n      const pipeline = [\n        {\n          \"$match\": matchConditions\n        },\n        {\n          \"$match\": {\n            \"questionHash\": {\n              \"$exists\": true,\n              \"$nin\": [null, \"\"]\n            }\n          }\n        },\n        {\n          \"$group\": {\n            \"_id\": \"$questionHash\"\n          }\n        },\n        {\n          \"$count\": \"totalCount\"\n        }\n      ];\n\n      return pipeline;\n    })()\n  }},\n  \"cursor\": {\n    \"batchSize\": 10\n  }\n}\n"
         },
         "collection": {
           "data": ""

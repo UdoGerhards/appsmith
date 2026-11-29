@@ -42,7 +42,7 @@
   "originalTopRow": 10,
   "overflow": "NONE",
   "parentColumnSpace": 32.6875,
-  "parentId": "pp4v9nu5np",
+  "parentId": "1vwtneeovy",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
@@ -55,6 +55,6 @@
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,
-  "widgetId": "6e0mnvue7a",
+  "widgetId": "hb99y05gb5",
   "widgetName": "MaxQuestionAvailable"
 }

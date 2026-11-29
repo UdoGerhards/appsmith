@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 8,
+  "bottomRow": 20,
   "dynamicBindingPathList": [
     {
       "key": "truncateButtonColor"
@@ -14,12 +14,23 @@
     },
     {
       "key": "text"
+    },
+    {
+      "key": "textColor"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicPropertyPathList": [
+    {
+      "key": "fontSize"
+    },
+    {
+      "key": "textColor"
+    }
+  ],
   "dynamicTriggerPathList": [],
   "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
-  "fontSize": "0.875rem",
+  "fontSize": "0.8rem",
   "fontStyle": "",
   "isLoading": false,
   "isVisible": true,
@@ -33,8 +44,8 @@
   "mobileRightColumn": 17,
   "mobileTopRow": 12,
   "needsErrorInfo": false,
-  "originalBottomRow": 34,
-  "originalTopRow": 30,
+  "originalBottomRow": 8,
+  "originalTopRow": 4,
   "overflow": "NONE",
   "parentColumnSpace": 30.849853515625,
   "parentId": "uc1bx5k7z5",
@@ -43,13 +54,13 @@
   "responsiveBehavior": "fill",
   "rightColumn": 64,
   "shouldTruncate": false,
-  "text": "{{appsmith.store.falseAnswerB}}",
+  "text": "{{appsmith.store.qWrong1}}",
   "textAlign": "LEFT",
-  "textColor": "#231F20",
-  "topRow": 4,
+  "textColor": "{{ \n  appsmith.store.qWrongMarker == 1\n    ? \"#b91c1c\"\n    : \"#231F20\"\n}}",
+  "topRow": 16,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,
-  "widgetId": "edo8vzr8l8",
+  "widgetId": "xeym2e9giq",
   "widgetName": "FalseAnswer2"
 }

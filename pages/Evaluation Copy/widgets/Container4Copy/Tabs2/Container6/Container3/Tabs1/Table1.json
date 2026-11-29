@@ -329,7 +329,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 63,
   "searchKey": "",
-  "tableData": "{{EvaluationSource.getTableData()}}",
+  "tableData": "{{EvaluationSource.getQuestionsTable()}}",
   "textSize": "0.7rem\n",
   "topRow": 0,
   "totalRecordsCount": 0,
